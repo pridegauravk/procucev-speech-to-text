@@ -1,0 +1,13 @@
+# Render free-tier deployment (no card needed).
+# Connect this repo in the Render dashboard and it picks up this file,
+# or create the service manually with the Docker settings below.
+services:
+  - type: web
+    name: speech-to-text
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 8080
+    healthCheckPath: /api/transcriptions
