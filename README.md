@@ -202,3 +202,29 @@ procucev-speech-to-text
 - `src/main/resources/static/` - the web UI: `index.html` and `app.js`.
 - `application.properties` - the default configuration (port 8080, H2 database); `application-postgres.properties` holds the PostgreSQL profile configuration.
 - `pom.xml` - the Maven build (Java 17, Spring Boot 3.5.5); `Dockerfile` and `render.yaml` are the deployment configuration.
+
+## Example requests
+
+These examples use the app running locally on port 8080. They use only the endpoints documented in the API endpoints section above.
+
+Save a transcription:
+
+```bash
+curl -X POST http://localhost:8080/api/transcriptions \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Hello, this is a test transcription.", "language": "en-IN"}'
+```
+
+The request returns 201 with the saved transcription, or 400 if the text is missing.
+
+List all transcriptions (newest first):
+
+```bash
+curl http://localhost:8080/api/transcriptions
+```
+
+Search transcriptions by text:
+
+```bash
+curl "http://localhost:8080/api/transcriptions?search=hello"
+```
