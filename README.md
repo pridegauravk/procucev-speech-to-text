@@ -164,3 +164,41 @@ To run with PostgreSQL instead of H2, set `DATABASE_URL` and activate the `postg
 ```bash
 ./mvnw spring-boot:run -Dspring-boot.run.arguments=--spring.profiles.active=postgres
 ```
+
+## Project structure
+
+```
+procucev-speech-to-text
+├── .github/workflows/ci.yml
+├── .gitignore
+├── Dockerfile
+├── README.md
+├── THEORY_ANSWERS.md
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+├── render.yaml
+├── system.properties
+└── src
+    ├── main/java/com/procucev/speechtotext
+    │   ├── SpeechToTextApplication.java
+    │   ├── controller/TranscriptionController.java
+    │   ├── model/Transcription.java
+    │   ├── repository/TranscriptionRepository.java
+    │   └── service/TranscriptionService.java
+    ├── main/resources
+    │   ├── application.properties
+    │   ├── application-postgres.properties
+    │   └── static/app.js
+    │   └── static/index.html
+    └── test/java/com/procucev/speechtotext
+        └── SpeechToTextApplicationTests.java
+```
+
+- `controller/` - the REST API in `TranscriptionController.java` (`/api/transcriptions`).
+- `service/` - `TranscriptionService`, the business logic used by the controller.
+- `repository/` - `TranscriptionRepository`, the data access for transcriptions.
+- `model/` - `Transcription`, the transcription record stored in the database.
+- `src/main/resources/static/` - the web UI: `index.html` and `app.js`.
+- `application.properties` - the default configuration (port 8080, H2 database); `application-postgres.properties` holds the PostgreSQL profile configuration.
+- `pom.xml` - the Maven build (Java 17, Spring Boot 3.5.5); `Dockerfile` and `render.yaml` are the deployment configuration.
