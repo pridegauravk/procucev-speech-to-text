@@ -117,3 +117,14 @@ src/main/resources/
 Dockerfile                       # multi-stage Maven build, runs the jar
 render.yaml                      # Render free-tier service definition
 ```
+
+## API endpoints
+
+All transcription endpoints are under `/api/transcriptions` and return JSON.
+
+- `POST /api/transcriptions` - Save a transcription. Send JSON `{ "text": "...", "language": "en-IN" }`. Returns 201 with the saved transcription, or 400 if the text is missing.
+- `GET /api/transcriptions` - List transcriptions, newest first. Use `?search=...` to filter by text.
+- `GET /api/transcriptions/{id}` - Get one transcription by id. Returns 404 if it does not exist.
+- `PUT /api/transcriptions/{id}` - Update a transcription. Send JSON `{ "text": "...", "language": "hi-IN" }`. Returns 404 if it does not exist.
+- `DELETE /api/transcriptions/{id}` - Delete one transcription. Returns 204.
+- `DELETE /api/transcriptions` - Delete all transcriptions (clear history). Returns 204.
