@@ -10,6 +10,12 @@ speak a sentence in real-time, multilingual in nature (e.g. a mixture of Hindi
 transcriptions in a database; transcription history should be visible in the
 dashboard with CRUD operations.”*
 
+## Live demo
+
+Try the deployed app here: https://procucev-speech-to-text-qfi8.onrender.com
+
+Note: It is hosted on Render's free tier, so on a cold start it can take about a minute to wake up. Please wait and reload if the first load is slow.
+
 ## What it does
 
 - **Live transcription** — press “Start speaking” and talk. Words appear on
