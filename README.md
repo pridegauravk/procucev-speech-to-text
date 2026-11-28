@@ -128,3 +128,39 @@ All transcription endpoints are under `/api/transcriptions` and return JSON.
 - `PUT /api/transcriptions/{id}` - Update a transcription. Send JSON `{ "text": "...", "language": "hi-IN" }`. Returns 404 if it does not exist.
 - `DELETE /api/transcriptions/{id}` - Delete one transcription. Returns 204.
 - `DELETE /api/transcriptions` - Delete all transcriptions (clear history). Returns 204.
+
+## Run locally
+
+### Prerequisites
+
+- Java 17 (check with `java -version`; `pom.xml` sets `java.version` to 17 and Spring Boot 3.5.5).
+- Maven, or use the included Maven Wrapper (`./mvnw`) so you do not need Maven installed.
+- A modern browser with microphone access, for example Chrome, and a microphone.
+- No database setup is needed locally: the app uses an H2 file database by default.
+
+### Steps
+
+1. Clone the repository and enter it:
+
+   ```bash
+   git clone https://github.com/pridegauravk/procucev-speech-to-text.git
+   cd procucev-speech-to-text
+   ```
+
+2. Run the app:
+
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+
+3. Open http://localhost:8080 in your browser and allow microphone access when asked.
+
+The app runs on port 8080 by default (`server.port` is `${PORT:8080}` in `application.properties`), so it also honours a `PORT` environment variable. The H2 console is available at http://localhost:8080/h2-console.
+
+### PostgreSQL profile
+
+To run with PostgreSQL instead of H2, set `DATABASE_URL` and activate the `postgres` profile (see `application-postgres.properties`):
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.arguments=--spring.profiles.active=postgres
+```
